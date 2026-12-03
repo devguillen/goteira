@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.pdf binary
+*.woff2 binary
+# extratos de teste guardam bytes exatos (alguns em Windows-1252)
+e2e/fixtures/* binary

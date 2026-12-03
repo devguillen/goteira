@@ -1,0 +1,16 @@
+{
+  "name": "goteira",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ache as assinaturas e cobranças que pingam todo mês no seu extrato, sem enviar o extrato para ninguém.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  }
+}
