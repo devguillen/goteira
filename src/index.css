@@ -106,10 +106,11 @@
    */
   .formulario {
     --margem: 1.75rem;
+    --recuo: 2.5rem;
     position: relative;
     background: var(--papel);
     box-shadow: var(--shadow-folha);
-    padding-inline: var(--margem);
+    padding-inline: calc(var(--margem) + var(--recuo));
   }
   .formulario::before,
   .formulario::after {
@@ -133,6 +134,7 @@
   @media (max-width: 40rem) {
     .formulario {
       --margem: 0.875rem;
+      --recuo: 1rem;
     }
     .formulario::before,
     .formulario::after {
@@ -142,11 +144,16 @@
     }
   }
 
+  /* Vai de uma linha picotada à outra, por cima do recuo do texto. */
+  .sangra {
+    margin-inline: calc(var(--recuo) * -1);
+  }
+
   /* Picote horizontal: onde uma folha do formulário termina e a outra começa. */
   .picote {
     height: 0;
     border-top: 1px dashed var(--faixa-borda);
-    margin-inline: calc(var(--margem) * -1);
+    margin-inline: calc(var(--recuo) * -1);
   }
 
   /* Listagem zebrada: uma faixa verde a cada linha, como no relatório impresso. */

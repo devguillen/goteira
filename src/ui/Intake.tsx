@@ -18,7 +18,7 @@ export function Intake({ onFiles, onSample }: { onFiles: (files: File[]) => void
         parcelas. Mostra quanto isso custa por ano, o que subiu de preço, o que cobrou duas vezes e onde cancelar.
       </p>
 
-      <div className="mt-9 -mx-[var(--margem)] bg-faixa px-[var(--margem)] py-7 sm:py-9">
+      <div className="sangra mt-9 bg-faixa px-[var(--recuo)] py-7 sm:py-9">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
           <button type="button" className="btn btn-primario min-h-13 px-6 text-[1.05rem]" aria-describedby={hint} onClick={() => input.current?.click()}>
             <FileIcon />

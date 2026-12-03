@@ -13,7 +13,7 @@ export function Savings({ marked, onCalendar }: { marked: Series[]; onCalendar: 
     : 'Marque o que você vai cancelar para ver quanto sobra.';
 
   return (
-    <div className="sticky bottom-0 z-10 -mx-[var(--margem)] border-t border-faixa-borda bg-papel/95 px-[var(--margem)] py-3 backdrop-blur supports-[backdrop-filter]:bg-papel/85">
+    <div className="sticky bottom-0 z-10 sangra border-t border-faixa-borda bg-papel/95 px-[var(--recuo)] py-3 backdrop-blur supports-[backdrop-filter]:bg-papel/85">
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
         <p role="status" className={`text-[1.02rem] leading-snug ${marked.length ? 'font-semibold' : 'text-suave'}`}>
           {message}
