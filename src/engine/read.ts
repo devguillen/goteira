@@ -1,6 +1,7 @@
 import { isPdf, parseTextStatement } from '../core/parse';
 import { parseLines } from '../core/parse/lines';
 import type { ParsedStatement } from '../core/types';
+import { pdfLines } from './pdfText';
 
 /** Arquivos maiores que isso não são extrato (e travariam o navegador). */
 export const MAX_FILE_BYTES = 30 * 1024 * 1024;
@@ -13,7 +14,6 @@ export class UnsupportedFileError extends Error {
 export async function readStatement(name: string, bytes: Uint8Array, password?: string): Promise<ParsedStatement> {
   if (bytes.length > MAX_FILE_BYTES) throw new UnsupportedFileError('Arquivo grande demais para ser um extrato.');
   if (isPdf(bytes)) {
-    const { pdfLines } = await import('./pdfText');
     return parseLines(await pdfLines(bytes, password), name);
   }
   if (looksBinary(bytes)) {
