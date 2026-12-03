@@ -7,7 +7,7 @@ import { Alerts } from './ui/Alerts';
 import { download } from './ui/download';
 import { Files } from './ui/Files';
 import { Hero } from './ui/Hero';
-import { Drop, Plus } from './ui/icons';
+import { Drop, Plus, Restart } from './ui/icons';
 import { ACCEPT, Intake } from './ui/Intake';
 import { PasswordDialog } from './ui/PasswordDialog';
 import { Report, seriesDomId, tabOf, type Tab } from './ui/Report';
@@ -120,19 +120,20 @@ export default function App() {
     <div className="min-h-dvh px-1.5 pt-3 pb-10 sm:px-6 sm:pt-8">
       <main className="formulario mx-auto max-w-[58rem]">
         <div>
-          <header className="flex flex-wrap items-center justify-between gap-3 py-5 sm:py-7">
+          <header className="flex items-center justify-between gap-3 py-4 sm:py-7">
             <p className="flex items-center gap-2 text-[1.15rem] font-bold tracking-[-0.01em]">
               <Drop className="text-agua" width="1.25em" height="1.25em" />
               Goteira
             </p>
             {analysis && (
-              <div className="flex flex-wrap gap-1.5">
-                <button type="button" className="btn btn-leve min-h-10 px-3" onClick={() => more.current?.click()}>
+              <div className="flex gap-1">
+                <button type="button" className="btn btn-leve min-h-11 px-3" onClick={() => more.current?.click()}>
                   <Plus />
-                  Mais um extrato
+                  <span className="max-sm:sr-only">Mais um extrato</span>
                 </button>
-                <button type="button" className="btn btn-leve min-h-10 px-3" onClick={startOver}>
-                  Começar de novo
+                <button type="button" className="btn btn-leve min-h-11 px-3" onClick={startOver}>
+                  <Restart />
+                  <span className="max-sm:sr-only">Começar de novo</span>
                 </button>
                 <input
                   ref={more}

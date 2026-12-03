@@ -90,3 +90,9 @@ export const Warning = (p: P) => (
     <path d="M12 10v4.2M12 17v.01" />
   </Icon>
 );
+export const Restart = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 12a8 8 0 1 0 2.4-5.7" />
+    <path d="M4 4v4.5h4.5" />
+  </Icon>
+);
