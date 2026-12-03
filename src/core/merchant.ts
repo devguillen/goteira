@@ -38,7 +38,7 @@ const OPERATION_PREFIXES = [
   /^PAGAMENTO (DE )?(BOLETO|CONTA|FATURA)?\s*[-:]?\s*/,
   /^DEB(ITO)?\.? ?AUT(OMATICO|OR)?\.?\s*[-:]?\s*/,
   /^DEBITO (EM CONTA)?\s*[-:]?\s*/,
-  /^(PIX|TED|DOC|TEV|TRANSF(ERENCIA)?)( ENVIAD[OA]| EMITID[OA]| AGENDAD[OA])?( PELO PIX)?\s*[-:]?\s*/,
+  /^(PIX|TED|DOC|TEV|TRANSF(ERENCIA)?)( ENVIAD[OA]| EMITID[OA]| AGENDAD[OA]| RECEBID[OA])?( PELO PIX)?\s*[-:]?\s*/,
   /^(ENVIO|TRANSFERENCIA) (DE )?PIX\s*[-:]?\s*/,
   /^(COMPRA|PAGAMENTO|CARTAO)\s*[-:]\s*/,
 ];
