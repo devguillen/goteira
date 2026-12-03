@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- versão para ícone adaptável (Android): a gota dentro da zona segura -->
+  <rect width="512" height="512" fill="#fdfdf8"/>
+  <rect y="112" width="512" height="80" fill="#e3efdd"/>
+  <rect y="272" width="512" height="80" fill="#e3efdd"/>
+  <path d="M256 118c50 64 92 118 92 168a92 92 0 0 1-184 0c0-50 42-104 92-168Z" fill="#1763c6"/>
+  <path d="M217 297a40 40 0 0 0 30 39" stroke="#fdfdf8" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.55"/>
+</svg>
