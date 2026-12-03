@@ -31,6 +31,7 @@ export function Intake({ onFiles, onSample }: { onFiles: (files: File[]) => void
         </div>
         <input
           ref={input}
+          data-testid="file-input"
           type="file"
           multiple
           accept={ACCEPT}

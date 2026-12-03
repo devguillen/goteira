@@ -137,6 +137,7 @@ export default function App() {
                 </button>
                 <input
                   ref={more}
+                  data-testid="file-input"
                   type="file"
                   multiple
                   accept={ACCEPT}
