@@ -26,8 +26,9 @@ export async function readStatement(name: string, bytes: Uint8Array, password?: 
   return parseTextStatement(bytes, name);
 }
 
-/** Muitos bytes nulos ou de controle: não é texto. */
+/** Muitos bytes nulos ou de controle: não é texto (UTF-16 com BOM é texto). */
 function looksBinary(bytes: Uint8Array): boolean {
+  if ((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff)) return false;
   const sample = bytes.subarray(0, 4096);
   let control = 0;
   for (const b of sample) if (b < 9) control++;
