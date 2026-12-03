@@ -76,6 +76,8 @@ export function parseMerchant(description: string): Merchant {
   for (let i = 0; i < 2; i++) text = text.replace(COUNTRY_SUFFIX, '').replace(CITY_SUFFIX, '').trim();
 
   const service = findService(text) ?? findService(normalizeText(description));
+  // Anuidade e seguro "parcelados" (05/12) se renovam todo ano: são cobrança fixa, não compra.
+  if (service && (service.category === 'banco' || service.category === 'seguro')) installment = undefined;
   const key = service ? `servico:${service.id}` : text.replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim() || normalizeText(description);
   const transfer = wasTransfer && !service;
 

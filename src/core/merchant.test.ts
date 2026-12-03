@@ -48,6 +48,7 @@ describe('parseMerchant', () => {
     expect(parseMerchant('MAGAZINE LUIZA 03/10')).toMatchObject({ name: 'Magazine Luiza', installment: { number: 3, total: 10 } });
     expect(parseMerchant('MERCADOLIVRE PARC 02 DE 06').installment).toEqual({ number: 2, total: 6 });
     expect(parseMerchant('LOJA X 13/12').installment).toBeUndefined(); // 13 de 12 não é parcela
+    expect(parseMerchant('ANUIDADE DIFERENCIADA 05/12').installment).toBeUndefined(); // renova todo ano
   });
 
   it('marca Pix para pessoa como transferência', () => {
