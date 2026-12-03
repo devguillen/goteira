@@ -97,7 +97,7 @@ export function Report({ analysis, tab, onTab, next, marked, onMark, expanded, o
         ) : list.length === 0 ? (
           <p className="py-8 text-suave">Nenhuma assinatura ou tarifa se repetiu neste extrato.</p>
         ) : (
-          <ul className="zebra -mx-[var(--margem)]">
+          <ul className="zebra sangra">
             {list.map((s) => (
               <SeriesRow
                 key={s.key}
@@ -137,12 +137,12 @@ function SeriesRow({
   const domId = seriesDomId(s.key);
   const status = s.active
     ? next
-      ? `próxima em ${formatDayMonth(next)}`
-      : CADENCE_LABEL[s.cadence]
-    : `última em ${formatMonthYear(s.last)}`;
+      ? `Próxima em ${formatDayMonth(next)}`
+      : `Cobra ${CADENCE_LABEL[s.cadence]}`
+    : `Última em ${formatMonthYear(s.last)}`;
 
   return (
-    <li id={domId} className="scroll-mt-24 px-[var(--margem)]">
+    <li id={domId} className="scroll-mt-24 px-[var(--recuo)]">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 py-3.5 sm:grid-cols-[2.75rem_minmax(0,1.3fr)_minmax(0,1fr)_7rem_7rem] sm:gap-x-4">
         <div className="flex w-11 justify-center">
           {onMark ? (
@@ -163,9 +163,7 @@ function SeriesRow({
             <span className="truncate">{s.name}</span>
             <Chevron className={`shrink-0 text-suave transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
-          <p className="truncate text-[0.875rem] text-suave">
-            {categoryLabel(s.category)}, {status}
-          </p>
+          <p className="truncate text-[0.875rem] text-suave">{status}</p>
         </div>
 
         <div className="col-span-3 row-start-2 pt-2 sm:col-span-1 sm:row-start-auto sm:pt-0">
@@ -194,7 +192,7 @@ function Details({ series: s, id, next }: { series: Series; id: string; next?: D
     <div id={id} className="grid gap-5 pb-5 sm:ml-[3.75rem] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-8">
       <div className="grid content-start gap-2.5 text-[0.95rem] leading-relaxed">
         <p>
-          Cobra {CADENCE_LABEL[s.cadence]}, desde {formatMonthYear(s.first)}.
+          {categoryLabel(s.category)}. Cobra {CADENCE_LABEL[s.cadence]}, desde {formatMonthYear(s.first)}.
           {s.active && next ? ` A próxima deve cair em ${formatDate(next)}.` : ''}
           {!s.active ? ` Parou depois de ${formatDate(s.last)}.` : ''}
         </p>
@@ -250,9 +248,9 @@ function Details({ series: s, id, next }: { series: Series; id: string; next?: D
 
 function InstallmentList({ items }: { items: Installment[] }) {
   return (
-    <ul className="zebra -mx-[var(--margem)]">
+    <ul className="zebra sangra">
       {items.map((i) => (
-        <li key={i.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-[var(--margem)] py-3.5 sm:grid-cols-[2.75rem_minmax(0,1.3fr)_minmax(0,1fr)_7rem_7rem]">
+        <li key={i.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-[var(--recuo)] py-3.5 sm:grid-cols-[2.75rem_minmax(0,1.3fr)_minmax(0,1fr)_7rem_7rem]">
           <span className="hidden sm:block" />
           <div className="min-w-0">
             <p className="truncate text-[1.05rem] font-semibold">{i.name}</p>
