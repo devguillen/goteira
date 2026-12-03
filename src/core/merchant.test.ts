@@ -51,6 +51,11 @@ describe('parseMerchant', () => {
     expect(parseMerchant('ANUIDADE DIFERENCIADA 05/12').installment).toBeUndefined(); // renova todo ano
   });
 
+  it('no Pix do Nubank, fica só o nome (sem CPF mascarado nem banco)', () => {
+    const m = parseMerchant('Transferência enviada pelo Pix - JOANA PEREIRA - •••.456.789-•• - NU PAGAMENTOS - IP');
+    expect(m).toMatchObject({ name: 'Joana Pereira', transfer: true, key: 'JOANA PEREIRA' });
+  });
+
   it('marca Pix para pessoa como transferência', () => {
     const m = parseMerchant('Transferência enviada pelo Pix - JOÃO DA SILVA');
     expect(m.transfer).toBe(true);

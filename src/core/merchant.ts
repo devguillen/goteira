@@ -65,12 +65,14 @@ export function parseMerchant(description: string): Merchant {
 
   const wasTransfer = /^(PIX|TED|DOC|TEV|TRANSF|ENVIO|TRANSFERENCIA)/.test(text);
   for (const prefix of OPERATION_PREFIXES) text = text.replace(prefix, '');
+  // Pix no Nubank e em outros bancos: "NOME - CPF mascarado - BANCO". Só o nome interessa.
+  if (wasTransfer) text = text.split(' - ')[0];
   text = text.replace(PROCESSORS, '');
   // Números longos (pedido, autorização, CPF/CNPJ) e datas mudam a cada mês.
   text = text
     .replace(/\b\d{2}\/\d{2}(\/\d{2,4})?\b/g, ' ')
     .replace(/\b[\d.\-/]{5,}\b/g, ' ')
-    .replace(/[*#|]/g, ' ')
+    .replace(/[*#|•]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   for (let i = 0; i < 2; i++) text = text.replace(COUNTRY_SUFFIX, '').replace(CITY_SUFFIX, '').trim();
