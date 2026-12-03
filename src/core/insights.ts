@@ -50,6 +50,13 @@ function totals(list: Series[]): Totals {
   };
 }
 
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** "a, b e c" */
+export function joinList(items: string[]): string {
+  return items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
+}
+
 const pct = (from: number, to: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 }).format((to - from) / from);
 
@@ -87,11 +94,13 @@ export function summarize(analysis: Analysis): Summary {
   const bank = active.filter((s) => s.category === 'banco' || s.category === 'seguro');
   if (bank.length) {
     const yearly = bank.reduce((sum, s) => sum + s.yearly, 0);
-    const tips = [...new Set(bank.map((s) => s.service?.tip).filter(Boolean))];
+    const parts = bank.map((s) => `${s.name.toLowerCase()} ${formatBRL(s.yearly, { round: true })}`);
+    // A dica que mais rende: o pacote de tarifas tem alternativa gratuita garantida por regra do Banco Central.
+    const tip = (bank.find((s) => s.service?.id === 'tarifa') ?? bank[0]).service?.tip ?? '';
     alerts.push({
       kind: 'bank',
       title: `${formatBRL(yearly, { round: true })} por ano em tarifas, anuidade e seguros do banco`,
-      detail: tips.join(' '),
+      detail: `${capitalize(joinList(parts))}. ${tip}`.trim(),
       amount: yearly,
       keys: bank.map((s) => s.key),
     });
@@ -116,7 +125,7 @@ export function summarize(analysis: Analysis): Summary {
     alerts.push({
       kind: 'overlap',
       title: `${video.length} streamings de vídeo ao mesmo tempo`,
-      detail: `${video.map((s) => s.name).join(', ')}: ${formatBRL(yearly, { round: true })} por ano. Muita gente reveza: assina um por mês, maratona e troca.`,
+      detail: `${joinList(video.map((s) => s.name))}: ${formatBRL(yearly, { round: true })} por ano. Muita gente reveza: assina um por mês, maratona e troca.`,
       amount: yearly,
       keys: video.map((s) => s.key),
     });
@@ -128,7 +137,7 @@ export function summarize(analysis: Analysis): Summary {
     alerts.push({
       kind: 'small',
       title: `${small.length} cobranças pequenas somam ${formatBRL(yearly, { round: true })} por ano`,
-      detail: `Menos de R$ 15 por mês cada uma, o tipo que ninguém repara na fatura: ${small.map((s) => s.name).join(', ')}.`,
+      detail: `Menos de R$ 15 por mês cada uma, o tipo que ninguém repara na fatura: ${joinList(small.map((s) => s.name))}.`,
       amount: yearly,
       keys: small.map((s) => s.key),
     });
