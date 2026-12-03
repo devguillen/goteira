@@ -27,15 +27,15 @@ export function Hero({ analysis, summary, files }: { analysis: Analysis; summary
       </h1>
       {subscriptions.count > 0 && (
         <>
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <p className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-1">
             <span className="sr-only">{formatBRL(subscriptions.yearly, { round: true })} por ano</span>
             <span aria-hidden="true" className="flex items-start gap-2 text-vermelho sm:gap-3">
               <span className="mt-[0.2em] text-[clamp(1.4rem,5vw,2.6rem)] font-semibold">R$</span>
-              <span key={subscriptions.yearly} className="numero-pontos imprimindo text-[clamp(3.8rem,16vw,9rem)]">
+              <span key={subscriptions.yearly} className="numero-pontos imprimindo text-[clamp(3.8rem,19vw,9rem)]">
                 {formatBRL(subscriptions.yearly, { round: true }).replace(/^R\$\s*/, '')}
               </span>
             </span>
-            <span aria-hidden="true" className="text-[1.6rem] font-semibold text-vermelho sm:text-[2rem]">
+            <span aria-hidden="true" className="pb-[0.1em] text-[1.6rem] font-semibold text-vermelho sm:text-[2rem]">
               por ano
             </span>
           </p>
