@@ -119,7 +119,7 @@ export default function App() {
   return (
     <div className="min-h-dvh px-1.5 pt-3 pb-10 sm:px-6 sm:pt-8">
       <main className="formulario mx-auto max-w-[58rem]">
-        <div className="px-4 sm:px-10">
+        <div>
           <header className="flex flex-wrap items-center justify-between gap-3 py-5 sm:py-7">
             <p className="flex items-center gap-2 text-[1.15rem] font-bold tracking-[-0.01em]">
               <Drop className="text-agua" width="1.25em" height="1.25em" />
@@ -169,17 +169,20 @@ export default function App() {
               <div className="picote" />
               <Alerts alerts={summary.alerts} onShow={show} />
               <div className="picote" />
-              <Report
-                analysis={analysis}
-                tab={tab}
-                onTab={setTab}
-                next={next}
-                marked={marked}
-                onMark={toggleMark}
-                expanded={expanded}
-                onExpand={setExpanded}
-              />
-              <Savings marked={markedSeries} onCalendar={exportCalendar} />
+              {/* A barra de economia só acompanha a rolagem enquanto o relatório está na tela. */}
+              <div>
+                <Report
+                  analysis={analysis}
+                  tab={tab}
+                  onTab={setTab}
+                  next={next}
+                  marked={marked}
+                  onMark={toggleMark}
+                  expanded={expanded}
+                  onExpand={setExpanded}
+                />
+                <Savings marked={markedSeries} onCalendar={exportCalendar} />
+              </div>
               <div className="picote" />
               <Files files={files} onRemove={remove} onInvert={toggleInvert} />
             </>
