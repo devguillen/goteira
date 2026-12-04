@@ -50,6 +50,7 @@ describe('summarize', () => {
     expect(byKind.increase.title).toBe('Netflix subiu 12,5%');
     expect(byKind.increase.detail).toBe('De R$ 39,90 para R$ 44,90 em agosto de 2026: R$ 60 a mais por ano.');
     expect(byKind.new.title).toBe('Paramount+ começou a cobrar em outubro de 2026');
+    expect(byKind.bank.title).toBe('R$ 659 por ano em tarifas do banco');
     expect(byKind.bank.detail).toContain('Resolução CMN 3.919');
     expect(byKind.overlap.title).toBe('4 streamings de vídeo ao mesmo tempo');
     expect(byKind.small.title).toBe('3 cobranças pequenas somam R$ 321 por ano');

@@ -50,6 +50,15 @@ function totals(list: Series[]): Totals {
   };
 }
 
+/** "tarifas e seguros": só o que de fato aparece no extrato. */
+function bankWhat(bank: Series[]): string {
+  const ids = new Set(bank.map((s) => s.service?.id));
+  const parts = [ids.has('tarifa') && 'tarifas', ids.has('anuidade') && 'anuidade', ids.has('seguro') && 'seguros'].filter(
+    (p): p is string => !!p,
+  );
+  return joinList(parts.length ? parts : ['tarifas']);
+}
+
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** "a, b e c" */
@@ -99,7 +108,7 @@ export function summarize(analysis: Analysis): Summary {
     const tip = (bank.find((s) => s.service?.id === 'tarifa') ?? bank[0]).service?.tip ?? '';
     alerts.push({
       kind: 'bank',
-      title: `${formatBRL(yearly, { round: true })} por ano em tarifas, anuidade e seguros do banco`,
+      title: `${formatBRL(yearly, { round: true })} por ano em ${bankWhat(bank)} do banco`,
       detail: `${capitalize(joinList(parts))}. ${tip}`.trim(),
       amount: yearly,
       keys: bank.map((s) => s.key),
