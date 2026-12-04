@@ -56,6 +56,16 @@ describe('summarize', () => {
   });
 });
 
+describe('cobranças pequenas', () => {
+  it('não conta assinatura anual, mesmo que dê pouco por mês', () => {
+    const yearly = [tx(2025, 11, 19, 'AMAZON PRIME ANUAL', 166.8), tx(2026, 11, 19, 'AMAZON PRIME ANUAL', 166.8)];
+    const small = [...months('GOOGLE *Google One', 9.99), ...months('IFOOD CLUBE', 5.95), ...months('APPLE.COM/BILL', 4.9)];
+    const alert = summarize(analyze([...yearly, ...small])).alerts.find((a) => a.kind === 'small');
+    expect(alert?.detail).not.toContain('Amazon Prime');
+    expect(alert?.title).toBe('3 cobranças pequenas somam R$ 250 por ano');
+  });
+});
+
 describe('upcoming', () => {
   it('projeta a próxima cobrança para depois de hoje, mesmo com extrato antigo', () => {
     const series = analyze(months('NETFLIX.COM', 44.9, 1, 6)).series;

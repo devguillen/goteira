@@ -131,7 +131,8 @@ export function summarize(analysis: Analysis): Summary {
     });
   }
 
-  const small = active.filter((s) => isSubscription(s) && s.monthly < 1500);
+  // Só o que cobra todo mês: uma anuidade de R$ 166,80 não é "pequena" só porque dá R$ 13,90 por mês.
+  const small = active.filter((s) => isSubscription(s) && s.cadence === 'mensal' && s.monthly < 1500);
   if (small.length >= 3) {
     const yearly = small.reduce((sum, s) => sum + s.yearly, 0);
     alerts.push({
